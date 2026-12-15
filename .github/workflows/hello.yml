@@ -5,8 +5,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  say-hello:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Print a greeting
-        run: echo "Hello! My first GitHub Action works!"
+      - name: Download my code onto the runner
+        uses: actions/checkout@v4
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run the tests
+        run: pytest
